@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InteractiveCookbook</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>🍳 InteractiveCookbook</h1>
+    <p>Your digital recipe manager</p>
+</header>
+
+<main>
+
+    <section class="statistics">
+
+        <div class="stat-card">
+            <h3>Cookbooks</h3>
+            <span id="totalCookbooks">0</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>Recipes</h3>
+            <span id="totalRecipes">0</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Weight</h3>
+            <span id="totalWeight">0 g</span>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Time</h3>
+            <span id="totalTime">0 min</span>
+        </div>
+
+    </section>
+
+    <div class="dashboard">
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>📚 My Cookbooks</h2>
+                <button onclick="loadCookbooks()">Refresh</button>
+            </div>
+
+            <div id="cookbookList"></div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>➕ Add New Item</h2>
+
+            <label for="itemType">Item Type</label>
+
+            <select id="itemType" onchange="updateForm()">
+                <option value="cookbook">Cookbook</option>
+                <option value="recipe">Recipe</option>
+                <option value="component">Component</option>
+                <option value="ingredient">Ingredient</option>
+                <option value="instruction">Instruction</option>
+                <option value="photo">Photo</option>
+                <option value="timer">Timer</option>
+            </select>
+
+            <form id="addForm">
+
+                <div id="dynamicFields"></div>
+
+                <button type="submit" class="add-button">
+                    Add Item
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+    </div>
+
+    <section class="panel summary-panel">
+
+        <h2>📊 Summary</h2>
+
+        <div id="summaryContent">
+            Select a cookbook, recipe or component.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    InteractiveCookbook | Spring Boot | REST API | H2 Database
+</footer>
+
+</body>
+</html>
