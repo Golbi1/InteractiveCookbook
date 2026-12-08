@@ -5,6 +5,10 @@ import com.example.interactivecookbook.repositories.*;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -27,7 +31,8 @@ public class CookbookService {
         this.elementRepository = elementRepository;
     }
 
-    // ADD COOKBOOK
+    // ==================== ADD ====================
+
     public Cookbook addCookbook(String name) {
 
         Cookbook cookbook = new Cookbook(name);
@@ -35,15 +40,11 @@ public class CookbookService {
         return cookbookRepository.saveAndFlush(cookbook);
     }
 
-    // ADD RECIPE
     public Recipe addRecipe(Long cookbookId, String name) {
 
-        Cookbook cookbook = cookbookRepository.findById(cookbookId)
-                .orElseThrow(() ->
-                        new RuntimeException("Cookbook not found"));
+        Cookbook cookbook = getCookbook(cookbookId);
 
         Recipe recipe = new Recipe(name);
-
         recipe = recipeRepository.saveAndFlush(recipe);
 
         cookbook.add(recipe);
@@ -52,15 +53,11 @@ public class CookbookService {
         return recipe;
     }
 
-    // ADD COMPONENT
     public Component addComponent(Long recipeId, String name) {
 
-        Recipe recipe = recipeRepository.findById(recipeId)
-                .orElseThrow(() ->
-                        new RuntimeException("Recipe not found"));
+        Recipe recipe = getRecipe(recipeId);
 
         Component component = new Component(name);
-
         component = componentRepository.saveAndFlush(component);
 
         recipe.add(component);
@@ -69,12 +66,9 @@ public class CookbookService {
         return component;
     }
 
-    // ADD ELEMENT (Ingredient, Instruction, Photo, Timer)
     public Element addElement(Long componentId, Element element) {
 
-        Component component = componentRepository.findById(componentId)
-                .orElseThrow(() ->
-                        new RuntimeException("Component not found"));
+        Component component = getComponent(componentId);
 
         element = elementRepository.saveAndFlush(element);
 
@@ -82,5 +76,36 @@ public class CookbookService {
         componentRepository.saveAndFlush(component);
 
         return element;
+    }
+
+    // ==================== VIEW ====================
+
+    @Transactional(readOnly = true)
+    public List<Cookbook> getAllCookbooks() {
+        return cookbookRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Cookbook getCookbook(Long id) {
+        return cookbookRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Cookbook not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public Recipe getRecipe(Long id) {
+        return recipeRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Recipe not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public Component getComponent(Long id) {
+        return componentRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Component not found"));
     }
 }
