@@ -1,12 +1,22 @@
 package com.example.interactivecookbook.modles;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Recipe implements Element {
+@Entity
+@Table(name = "recipes")
+public class Recipe extends Element {
 
     private String name;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "recipe_id")
+    @OrderColumn(name = "component_order")
     private List<Component> components = new ArrayList<>();
+
+    public Recipe() {
+    }
 
     public Recipe(String name) {
         this.name = name;
@@ -53,6 +63,10 @@ public class Recipe implements Element {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public List<Component> getComponents() {

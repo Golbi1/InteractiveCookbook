@@ -1,8 +1,15 @@
 package com.example.interactivecookbook.modles;
 
-public class Timer implements Element {
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "timers")
+public class Timer extends Element {
 
     private int seconds;
+
+    public Timer() {
+    }
 
     public Timer(int seconds) {
         this.seconds = seconds;
@@ -20,5 +27,9 @@ public class Timer implements Element {
 
     public int getSeconds() {
         return seconds;
+    }
+
+    public void setSeconds(int seconds) {
+        this.seconds = seconds;
     }
 }

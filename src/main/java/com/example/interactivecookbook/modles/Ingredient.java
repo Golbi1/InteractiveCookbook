@@ -1,9 +1,16 @@
 package com.example.interactivecookbook.modles;
 
-public class Ingredient implements Element {
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "ingredients")
+public class Ingredient extends Element {
 
     private String name;
     private double grams;
+
+    public Ingredient() {
+    }
 
     public Ingredient(String name, double grams) {
         this.name = name;
@@ -28,5 +35,13 @@ public class Ingredient implements Element {
 
     public double getGrams() {
         return grams;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setGrams(double grams) {
+        this.grams = grams;
     }
 }

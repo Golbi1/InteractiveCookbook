@@ -1,8 +1,16 @@
 package com.example.interactivecookbook.modles;
 
-public class Instruction implements Element {
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "instructions")
+public class Instruction extends Element {
+
+    @Column(length = 2000)
     private String text;
+
+    public Instruction() {
+    }
 
     public Instruction(String text) {
         this.text = text;
@@ -15,5 +23,9 @@ public class Instruction implements Element {
 
     public String getText() {
         return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
     }
 }

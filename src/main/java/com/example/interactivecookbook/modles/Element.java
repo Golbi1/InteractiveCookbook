@@ -1,14 +1,30 @@
 package com.example.interactivecookbook.modles;
 
-public interface Element {
+import jakarta.persistence.*;
 
-    void print();
+@Entity
+@Table(name = "elements")
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class Element {
 
-    default double getWeight() {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    public Element() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public abstract void print();
+
+    public double getWeight() {
         return 0;
     }
 
-    default int getTime() {
+    public int getTime() {
         return 0;
     }
 }

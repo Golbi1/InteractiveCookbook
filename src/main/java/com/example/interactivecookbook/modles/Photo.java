@@ -1,8 +1,15 @@
 package com.example.interactivecookbook.modles;
 
-public class Photo implements Element {
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "photos")
+public class Photo extends Element {
 
     private String url;
+
+    public Photo() {
+    }
 
     public Photo(String url) {
         this.url = url;
@@ -15,5 +22,9 @@ public class Photo implements Element {
 
     public String getUrl() {
         return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
     }
 }
