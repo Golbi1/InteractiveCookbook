@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/cookbooks")
@@ -119,5 +120,28 @@ public class CookbookController {
             @PathVariable("id") Long id) {
 
         return cookbookService.getComponent(id);
+    }
+
+    // ==================== SUMMARY ====================
+
+    @GetMapping("/{id}/summary")
+    public Map<String, Object> getCookbookSummary(
+            @PathVariable("id") Long id) {
+
+        return cookbookService.getCookbookSummary(id);
+    }
+
+    @GetMapping("/recipes/{id}/summary")
+    public Map<String, Object> getRecipeSummary(
+            @PathVariable("id") Long id) {
+
+        return cookbookService.getRecipeSummary(id);
+    }
+
+    @GetMapping("/components/{id}/summary")
+    public Map<String, Object> getComponentSummary(
+            @PathVariable("id") Long id) {
+
+        return cookbookService.getComponentSummary(id);
     }
 }

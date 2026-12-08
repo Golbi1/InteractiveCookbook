@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 @Service
 @Transactional
@@ -107,5 +109,80 @@ public class CookbookService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Component not found"));
+    }
+
+    // ==================== SUMMARY ====================
+
+    @Transactional(readOnly = true)
+    public Map<String, Object> getCookbookSummary(Long id) {
+
+        Cookbook cookbook = getCookbook(id);
+
+        int recipeCount = cookbook.getRecipes().size();
+        int componentCount = 0;
+        int elementCount = 0;
+
+        for (Recipe recipe : cookbook.getRecipes()) {
+
+            componentCount += recipe.getComponents().size();
+
+            for (Component component : recipe.getComponents()) {
+                elementCount += component.getElements().size();
+            }
+        }
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+
+        summary.put("id", cookbook.getId());
+        summary.put("name", cookbook.getName());
+        summary.put("totalWeight", cookbook.getWeight());
+        summary.put("totalTime", cookbook.getTime());
+        summary.put("totalMinutes", cookbook.getTime() / 60.0);
+        summary.put("recipeCount", recipeCount);
+        summary.put("componentCount", componentCount);
+        summary.put("elementCount", elementCount);
+
+        return summary;
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Object> getRecipeSummary(Long id) {
+
+        Recipe recipe = getRecipe(id);
+
+        int elementCount = 0;
+
+        for (Component component : recipe.getComponents()) {
+            elementCount += component.getElements().size();
+        }
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+
+        summary.put("id", recipe.getId());
+        summary.put("name", recipe.getName());
+        summary.put("totalWeight", recipe.getWeight());
+        summary.put("totalTime", recipe.getTime());
+        summary.put("totalMinutes", recipe.getTime() / 60.0);
+        summary.put("componentCount", recipe.getComponents().size());
+        summary.put("elementCount", elementCount);
+
+        return summary;
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Object> getComponentSummary(Long id) {
+
+        Component component = getComponent(id);
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+
+        summary.put("id", component.getId());
+        summary.put("name", component.getName());
+        summary.put("totalWeight", component.getWeight());
+        summary.put("totalTime", component.getTime());
+        summary.put("totalMinutes", component.getTime() / 60.0);
+        summary.put("elementCount", component.getElements().size());
+
+        return summary;
     }
 }
